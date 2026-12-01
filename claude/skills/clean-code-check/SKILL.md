@@ -1,6 +1,6 @@
 ---
 name: clean-code-check
-description: "Check a diff against the owner's clean-code principles list (17 principles), one finding per breach with path:line. Ad hoc only: use for /clean-code-check, optionally with a branch, PR or path."
+description: "Check a diff against the owner's clean-code principles list (24 principles), one finding per breach with path:line. Ad hoc only: use for /clean-code-check, optionally with a branch, PR or path."
 disable-model-invocation: true
 ---
 
@@ -33,3 +33,10 @@ Reply, ordered by principle: `path:line text: the breach. Fix: the smallest chan
 - Temporary Field: Class fields that are only populated or used in specific circumstances; extract them into a separate class or pass them as parameters.
 - Refused Bequest: A subclass inherits methods or data from a parent class that it does not want or use; replace inheritance with delegation or push down unused parts.
 - Composed Method & Clarity: Break large functions into small, intention-revealing units and favor explicit data flow over hidden state changes.
+- Name Tells the Whole Contract: A predicate checks only what its name says; a hidden extra condition goes into the name or moves to the caller.
+- One Place Per Fact: Removing a feature should mean deleting one place; do not spread a classification fact as an override in every class (polymorphism is for different behavior, not for membership).
+- Concept Does Not Know Its Consumers: The consumer owns its policy; rules that agree today are still separate concepts and live in separate files.
+- Name the Actor and the Effect: Avoid vague verbs (settle, handle, process) and adjectives that leave out who acts; name the rule after whose rule it is.
+- DRY (Duplicated Code): The same logic in several places; extract one helper and migrate every copy.
+- Data Clumps / Long Parameter List: Values that always travel together as arguments; group them in one small type.
+- The Container Runs the Pass: An entity does not loop over its peers; the owner of the collection does, and a guard flag that dedupes a call marks a call at the wrong level.

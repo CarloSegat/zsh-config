@@ -41,6 +41,18 @@
   "model": "opus",
   "disableClaudeAiConnectors": true,
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=~/REPOS/emoji-management/scripts/task-usage.py; [ -f $f ] && (nohup python3 -I $f archive >/dev/null 2>&1 &); true",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
     "PreToolUse": [
       {
         "matcher": "Bash",

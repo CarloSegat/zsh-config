@@ -8,6 +8,8 @@ cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
 # quoted text with spaces is data (commit messages, echo into docs), unless a shell or eval runs it
 cmd=$(printf '%s' "$cmd" | perl -0777 -pe 's/((?:-l?c |eval )?)("[^"]*"|'\''[^'\'']*'\'')/($1 ne "" || $2 !~ m{\s}) ? "$1$2" : ""/ge')
+# a make dry run prints recipes; the Makefiles have no `+` lines, and $(MAKE) lines pass -n down
+cmd=$(printf '%s' "$cmd" | perl -pe 's/\bmake\b[^;&|\n]*?\s(?:-[a-zA-Z]*n[a-zA-Z]*|--dry-run|--just-print|--recon)(?=\s|$)[^;&|\n]*//g')
 case "$cmd$cwd" in *emoji*) ;; *) exit 0 ;; esac
 case "$cmd" in ssh\ *|*box-test.sh*|*ff-merge.sh*) exit 0 ;; esac
 case "$cmd" in grep\ *|rg\ *|git\ *|sed\ *|awk\ *|cat\ *|echo\ *|printf\ *|jq\ *) exit 0 ;; esac

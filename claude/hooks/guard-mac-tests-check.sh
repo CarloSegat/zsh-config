@@ -23,4 +23,8 @@ t deny  "bash -lc 'make unit UNIT=a'"
 t deny  'eval "go test ./..."'
 t deny  'cd /x && godot --headless --path . "res://test/e2e/a/a.tscn"'
 t deny  'env FOO="a b" make test'
+t allow 'cd /x && make -n test-unlocked GODOT=/x/godot | grep import'
+t allow 'make --dry-run unit'
+t deny  'make -n lint && make unit'
+t deny  'make -j4 test'
 exit $fail

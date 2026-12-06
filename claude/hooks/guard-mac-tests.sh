@@ -1,0 +1,14 @@
+#!/bin/sh
+# PreToolUse(Bash): on the Mac, deny every emoji test run (owner, 2026-12-06:
+# "NOTHING should run on the mac ... Dont ever consider running tests on mac").
+# Tests run on the box: box-test.sh (game), ssh car-ms-7885 (anything else).
+[ "$(uname)" = Darwin ] || exit 0
+input=$(cat)
+cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
+cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
+case "$cmd$cwd" in *emoji*) ;; *) exit 0 ;; esac
+case "$cmd" in ssh\ *|*box-test.sh*|*ff-merge.sh*) exit 0 ;; esac
+case "$cmd" in grep\ *|rg\ *|git\ *|sed\ *|awk\ *|cat\ *|echo\ *|printf\ *|jq\ *) exit 0 ;; esac
+if printf '%s' "$cmd" | grep -Eq '(^|[^[:alnum:]_-])make([[:space:]]+[^;&|[:space:]]+)*[[:space:]]+(test|unit|e2e|test-unlocked|k8s-e2e|record)([[:space:]]|$|;|&|\|)|run_(all|unit|e2e|box)\.py|(^|[^[:alnum:]_])go[[:space:]]+test([[:space:]]|$)|godot[^;&|]*res://test/|record_e2e\.sh'; then
+	jq -n '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:"No tests on the Mac (owner, 2026-12-06). Game tests: `~/.config/claude/box-test.sh <pushed ref> <make target and vars>`, e.g. `box-test.sh <branch> unit UNIT=<filter>`. Anything else (go test, a forced godot run): push, then run it on the box over `ssh car-ms-7885` in a throwaway worktree."}}'
+fi

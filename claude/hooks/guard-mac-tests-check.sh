@@ -18,4 +18,9 @@ t deny  'make unit UNIT=a'
 t deny  'cd /x && go test ./...'
 t deny  'bash -c "make test"'
 t allow 'box-test.sh main --run "make test"'
+t allow 'cd /x && echo "merged: UNIT (box: make test, go vet)" >> BUILD.md'
+t deny  "bash -lc 'make unit UNIT=a'"
+t deny  'eval "go test ./..."'
+t deny  'cd /x && godot --headless --path . "res://test/e2e/a/a.tscn"'
+t deny  'env FOO="a b" make test'
 exit $fail

@@ -6,8 +6,8 @@
 input=$(cat)
 cmd=$(printf '%s' "$input" | jq -r '.tool_input.command // empty')
 cwd=$(printf '%s' "$input" | jq -r '.cwd // empty')
-# a commit message names commands without running them
-cmd=$(printf '%s' "$cmd" | perl -0777 -pe "s/-m\s*\"[^\"]*\"//g; s/-m\s*'[^']*'//g")
+# quoted text with spaces is data (commit messages, echo into docs), unless a shell or eval runs it
+cmd=$(printf '%s' "$cmd" | perl -0777 -pe 's/((?:-l?c |eval )?)("[^"]*"|'\''[^'\'']*'\'')/($1 ne "" || $2 !~ m{\s}) ? "$1$2" : ""/ge')
 case "$cmd$cwd" in *emoji*) ;; *) exit 0 ;; esac
 case "$cmd" in ssh\ *|*box-test.sh*|*ff-merge.sh*) exit 0 ;; esac
 case "$cmd" in grep\ *|rg\ *|git\ *|sed\ *|awk\ *|cat\ *|echo\ *|printf\ *|jq\ *) exit 0 ;; esac

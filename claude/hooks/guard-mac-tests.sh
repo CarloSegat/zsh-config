@@ -10,5 +10,6 @@ case "$cmd$cwd" in *emoji*) ;; *) exit 0 ;; esac
 case "$cmd" in ssh\ *|*box-test.sh*|*ff-merge.sh*) exit 0 ;; esac
 case "$cmd" in grep\ *|rg\ *|git\ *|sed\ *|awk\ *|cat\ *|echo\ *|printf\ *|jq\ *) exit 0 ;; esac
 if printf '%s' "$cmd" | grep -Eq '(^|[^[:alnum:]_-])make([[:space:]]+[^;&|[:space:]]+)*[[:space:]]+(test|unit|e2e|test-unlocked|k8s-e2e|record)([[:space:]]|$|;|&|\|)|run_(all|unit|e2e|box)\.py|(^|[^[:alnum:]_])go[[:space:]]+test([[:space:]]|$)|godot[^;&|]*res://test/|record_e2e\.sh'; then
-	jq -n '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:"No tests on the Mac (owner, 2026-12-06). Game tests: `~/.config/claude/box-test.sh <pushed ref> <make target and vars>`, e.g. `box-test.sh <branch> unit UNIT=<filter>`. Anything else (go test, a forced godot run): push, then `box-test.sh <ref> --run '<command>'` (emoji-gs: `GS_REF=<branch> box-test.sh main --run 'cd \"$GS_WT\" && <command>'`)."}}'
+	reason='No tests on the Mac (owner, 2026-12-06). Game tests: box-test.sh <pushed ref> <make target and vars>, e.g. box-test.sh <branch> unit UNIT=<filter>. Anything else (go test, a forced godot run): push, then box-test.sh <ref> --run '\''<command>'\''; emoji-gs: GS_REF=<branch> box-test.sh main --run '\''cd "$GS_WT" && <command>'\''.'
+	jq -n --arg r "$reason" '{hookSpecificOutput:{hookEventName:"PreToolUse",permissionDecision:"deny",permissionDecisionReason:$r}}'
 fi

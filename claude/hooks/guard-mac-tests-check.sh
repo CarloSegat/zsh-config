@@ -27,4 +27,20 @@ t allow 'cd /x && make -n test-unlocked GODOT=/x/godot | grep import'
 t allow 'make --dry-run unit'
 t deny  'make -n lint && make unit'
 t deny  'make -j4 test'
+t deny  'echo x && make test'
+t allow 'grep -rn make test docs | head'
+t allow "cd /x && cat >> f <<'EOF'
+- full runs (box make test: a, b)
+EOF
+git add f"
+t allow "echo a >> f; cat <<EOF >> g
+make unit UNIT=x ran on the box
+EOF"
+t deny  "bash <<'EOF'
+make test
+EOF"
+t deny  "cat > x.sh <<'EOF'
+echo hi
+EOF
+make test"
 exit $fail

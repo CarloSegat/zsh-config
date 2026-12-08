@@ -10,7 +10,7 @@ disable-model-invocation: true
 Draft the email the user asks for ($ARGUMENTS) in Mail.app on this Mac. Never send it: the user reviews it and presses Send. Mail.app is the only mail client: never look for another or use the box.
 
 1. **Recipient.** Take the address from the request or the conversation. Given only a name, look it up:
-   `osascript -e 'tell application "Contacts" to get {name, value of emails} of (every person whose name contains "<name>")'`
+   `open -ga Contacts && osascript -e 'tell application "Contacts" to get {name, value of emails} of (every person whose name contains "<name>")'`
    One address: use it. None or several: ask with `AskUserQuestion`.
 2. **Write.** Facts come from the request, the conversation and the pages they link (an issue, a doc): open a link when you need its content, and state nothing they do not show.
    - Subject: at most 5 words, naming the topic.

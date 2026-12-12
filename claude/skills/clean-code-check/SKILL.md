@@ -1,6 +1,6 @@
 ---
 name: clean-code-check
-description: "Check a diff against the owner's clean-code principles list (24 principles), one finding per breach with path:line. Ad hoc only: use for /clean-code-check, optionally with a branch, PR or path."
+description: "Check a diff against the owner's clean-code principles list (25 principles), one finding per breach with path:line. Ad hoc only: use for /clean-code-check, optionally with a branch, PR or path."
 disable-model-invocation: true
 ---
 
@@ -39,4 +39,5 @@ Reply, ordered by principle: `path:line text: the breach. Fix: the smallest chan
 - Name the Actor and the Effect: Avoid vague verbs (settle, handle, process) and adjectives that leave out who acts; name the rule after whose rule it is.
 - DRY (Duplicated Code): The same logic in several places; extract one helper and migrate every copy.
 - Data Clumps / Long Parameter List: Values that always travel together as arguments; group them in one small type.
+- Testable Unit: A unit reaches for a dependency implicitly (global, singleton, autoload, clock, file system) or cannot be tested without the app running; take the dependency as an argument its production caller passes, and narrow the interface.
 - The Container Runs the Pass: An entity does not loop over its peers; the owner of the collection does, and a guard flag that dedupes a call marks a call at the wrong level.

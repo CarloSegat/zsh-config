@@ -5,7 +5,7 @@
 # from detached worktrees of origin/<ref> and of emoji-gs origin/${GS_REF:-main},
 # streams the output, exits with its code, and removes both worktrees. A --run
 # command starts in the emoji-godot worktree, imported, with $GS_WT the emoji-gs one.
-# Box unreachable: exits 75 and runs nothing; tests never fall back to the Mac.
+# Box unreachable, or its origin down (fetch fails): exits 75 and runs nothing; tests never fall back to the Mac.
 #   box-test.sh fix/my-branch
 #   box-test.sh fix/my-branch unit UNIT=rocket
 #   GS_REF=feat/gs-branch box-test.sh main test
@@ -28,7 +28,7 @@ export PATH="$HOME/.local/bin:$PATH"
 ref=$1 gs_ref=$2; shift 2
 resolve() { git -C "$1" rev-parse --verify -q "origin/$2^{commit}" || git -C "$1" rev-parse --verify "$2^{commit}"; }
 g=~/REPOS/emoji-godot s=~/REPOS/emoji-gs
-git -C "$g" fetch -q origin && git -C "$s" fetch -q origin
+for r in "$g" "$s"; do git -C "$r" fetch -q origin || { echo "box-test: $r cannot fetch origin; box origin down, no tests run" >&2; exit 75; }; done
 tag=$(printf '%s' "$ref" | tr '/' '-')-$$
 wt=~/REPOS/emoji-godot-wt/box-test-$tag gwt=~/REPOS/emoji-gs-wt/box-test-$tag
 cleanup() { git -C "$g" worktree remove --force "$wt" 2>/dev/null; git -C "$s" worktree remove --force "$gwt" 2>/dev/null; true; }

@@ -17,9 +17,8 @@ Skills say "your configured <role> model (default `sonnet` / `opus`)". Resolve t
 `qwen-worker` is the only local agent left. The others (`local-gpt-oss`,
 `local-mistral-medium`, `local-mistral-large`, `local-qwen-coder`,
 `qwen-coder-worker`) were deleted 2026-09-20 as not worth their output; the
-only local models still worth an agent are `qwen3.8-flash-next` (current `qwen-worker`
-since 2026-12-22, answers in ~0.4 s) and `qwen3.8:27b` (hung on the TU server
-2026-12-22: no reply in 60 s, gateway `502 socket hang up` after 300 s).
+only local model in use is `qwen3.8-flash-next` (`qwen-worker`; the other qwens
+were dropped 2026-12-22, `qwen3.8:27b` after it hung on the TU server).
 
 ## Long checks, any worker
 
@@ -43,16 +42,12 @@ without it.
 
 | model | verdict | note |
 |---|---|---|
-| `qwen3-coder-next:q8_0` | calls tools | 12s |
-| `qwen3.6:35b-a3b` | calls tools | 11s, fastest |
-| `qwen3.8-flash-next:125b` | calls tools | 15s |
+| `qwen3.8-flash-next:125b` | calls tools | 15s, fastest |
 | `gpt-oss:120b` | calls tools | 21s |
 | `gemma4:31b` | calls tools | 37s |
-| `qwen3.8:27b` | calls tools | 45s |
 | `nemotron-3.5-lightning:30b-a3b` | calls tools | 36s |
 | `nemotron-3-super:120b` | calls tools | 109s |
-| `mistral-medium-3.5:128b` | calls tools | 157s |
-| `qwen3.5:122b` | calls tools | 364s, slowest |
+| `mistral-medium-3.5:128b` | calls tools | 157s, slowest |
 | `llama4:16x17b` | **no** | emits OpenAI-format `{"name":...,"parameters":...}` as text, not an Anthropic `tool_use` block |
 | `mistral-large:123b` | **no** | replies "I will now read the file", never calls |
 | `deepseek-r1:70b` | **no** | refuses, or fabricates when given a template to imitate |

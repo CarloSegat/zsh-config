@@ -17,8 +17,9 @@ Skills say "your configured <role> model (default `sonnet` / `opus`)". Resolve t
 `qwen-worker` is the only local agent left. The others (`local-gpt-oss`,
 `local-mistral-medium`, `local-mistral-large`, `local-qwen-coder`,
 `qwen-coder-worker`) were deleted 2026-09-20 as not worth their output; the
-only local models still worth an agent are `qwen3.8-flash-next` and
-`qwen3.8:27b`.
+only local models still worth an agent are `qwen3.8-flash-next` (current `qwen-worker`
+since 2026-12-22, answers in ~0.4 s) and `qwen3.8:27b` (hung on the TU server
+2026-12-22: no reply in 60 s, gateway `502 socket hang up` after 300 s).
 
 ## Long checks, any worker
 

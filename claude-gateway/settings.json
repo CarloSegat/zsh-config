@@ -2,8 +2,8 @@
   "modelPicker": {
     "options": [
       {
-        "model": "qwen3.8-flash-next:125b-a6b-q8_0",
-        "label": "Qwen3.8 Flash Next q8 (TU Berlin)",
+        "model": "qwen3.8-flash-next",
+        "label": "Qwen3.8 Flash Next (TU Berlin)",
         "description": "Ollama via local gateway, no subscription usage"
       }
     ]

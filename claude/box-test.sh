@@ -24,7 +24,7 @@ if ! reach; then
 fi
 ssh -o ConnectionAttempts=3 "$BOX" "bash -s -- $(printf '%q ' "$ref" "${GS_REF:-main}" "$@")" <<'REMOTE'
 set -euo pipefail
-export PATH="$HOME/.local/bin:$PATH"
+export PATH="$HOME/.local/bin:$HOME/go/bin:$PATH"
 ref=$1 gs_ref=$2; shift 2
 resolve() { git -C "$1" rev-parse --verify -q "origin/$2^{commit}" || git -C "$1" rev-parse --verify "$2^{commit}"; }
 g=~/REPOS/emoji-godot s=~/REPOS/emoji-gs

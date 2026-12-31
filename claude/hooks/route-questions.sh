@@ -1,7 +1,8 @@
 #!/bin/sh
 # PreToolUse(AskUserQuestion): sessions listed in ROUTED ask the owner through
 # the coordinator session instead of their own window (owner, 2026-12-28).
-ROUTED="a3913145-d3a4-4592-8286-9917cfd1c39b"
+# Off (owner, 2026-12-31): SLAVE asks the owner directly. To relay again: ROUTED="a3913145-d3a4-4592-8286-9917cfd1c39b"
+ROUTED=""
 COORDINATOR="Other Claude instance detection"
 sid=$(jq -r '.session_id // empty')
 for s in $ROUTED; do
